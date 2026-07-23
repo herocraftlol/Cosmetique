@@ -28,7 +28,7 @@ public class DeathEffectListener implements Listener {
         DeathEffectType effect = data.getEquippedDeathEffect();
 
         if (effect == DeathEffectType.NONE) return;
-        if (!player.hasPermission(effect.getPermission())) return;
+        if (!plugin.isUnlocked(player, effect)) return;
 
         var loc = player.getLocation();
         var world = player.getWorld();

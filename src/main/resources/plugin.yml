@@ -1,9 +1,10 @@
 name: CosmeticsPlugin
-version: '1.0.0'
+version: '1.1.0'
 main: com.tututte.cosmetics.CosmeticsPlugin
 api-version: '1.21'
 author: Tututte
-description: Systeme de cosmetiques (trails, effets de mort, hats) avec stockage MySQL partage
+description: Systeme de cosmetiques (trails, effets de mort, hats) avec stockage MySQL partage et integration LoyaltyMobs
+softdepend: [LoyaltyMobs]
 
 commands:
   cosmetics:

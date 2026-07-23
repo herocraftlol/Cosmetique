@@ -13,3 +13,11 @@ mysql:
 # Intervalle en ticks entre chaque affichage de particules de trail
 # 20 ticks = 1 seconde. 4 ticks = 5 fois par seconde (fluide, peu couteux).
 trail-interval-ticks: 4
+
+# Boutique : achat des cosmetiques avec les points de fidelite du plugin LoyaltyMobs.
+# Necessite que LoyaltyMobs soit installe et active sur le serveur (softdepend).
+# Un joueur qui clique sur un cosmetique non debloque (ni permission, ni deja achete)
+# se le fait debiter automatiquement s'il a assez de points.
+shop:
+  enabled: true
+  cost-points: 1000

@@ -6,7 +6,7 @@
 
     <groupId>com.tututte</groupId>
     <artifactId>cosmetics-plugin</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>jar</packaging>
 
     <properties>
@@ -44,6 +44,20 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>8.4.0</version>
         </dependency>
+
+        <!--
+            LoyaltyMobs, pour l'integration "acheter les cosmetiques avec les points de fidelite".
+            Le plugin n'est pas publie sur un depot Maven. Cette dependencia utilise les stubs
+            dans libs-stub/ pour la compilation. Pour la production, remplacez par le vrai
+            LoyaltyMobs.jar dans libs/ et decommentez la section ci-dessus.
+        -->
+        <dependency>
+            <groupId>fr.fidelmobs</groupId>
+            <artifactId>LoyaltyMobs</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs-stub/LoyaltyMobs-stub.jar</systemPath>
+        </dependency>
     </dependencies>
 
     <build>
@@ -67,6 +81,12 @@
                                     <shadedPattern>com.tututte.cosmetics.libs.hikari</shadedPattern>
                                 </relocation>
                             </relocations>
+                            <artifactSet>
+                                <excludes>
+                                    <!-- LoyaltyMobs tourne comme plugin a part sur le serveur, ne pas l'embarquer ici -->
+                                    <exclude>fr.fidelmobs:LoyaltyMobs</exclude>
+                                </excludes>
+                            </artifactSet>
                         </configuration>
                     </execution>
                 </executions>

@@ -1,5 +1,6 @@
 package com.tututte.cosmetics.gui;
 
+import com.tututte.cosmetics.CosmeticsPlugin;
 import com.tututte.cosmetics.model.DeathEffectType;
 import com.tututte.cosmetics.model.PlayerCosmeticData;
 import com.tututte.cosmetics.model.TrailType;
@@ -45,12 +46,13 @@ public class CosmeticsMenuFactory {
         for (TrailType trail : TrailType.values()) {
             if (trail == TrailType.NONE) continue;
 
-            boolean unlocked = player.hasPermission(trail.getPermission());
+            boolean unlocked = CosmeticsPlugin.getInstance().isUnlocked(player, trail);
             boolean equipped = data.getEquippedTrail() == trail;
 
             List<String> lore = new ArrayList<>();
             if (!unlocked) {
                 lore.add("§cNon debloque");
+                lore.addAll(loreAchat());
             } else if (equipped) {
                 lore.add("§aEquipe");
             } else {
@@ -78,12 +80,13 @@ public class CosmeticsMenuFactory {
         for (DeathEffectType effect : DeathEffectType.values()) {
             if (effect == DeathEffectType.NONE) continue;
 
-            boolean unlocked = player.hasPermission(effect.getPermission());
+            boolean unlocked = CosmeticsPlugin.getInstance().isUnlocked(player, effect);
             boolean equipped = data.getEquippedDeathEffect() == effect;
 
             List<String> lore = new ArrayList<>();
             if (!unlocked) {
                 lore.add("§cNon debloque");
+                lore.addAll(loreAchat());
             } else if (equipped) {
                 lore.add("§aEquipe");
             } else {
@@ -99,6 +102,17 @@ public class CosmeticsMenuFactory {
         inv.setItem(31, namedItem(Material.BARRIER, "Retirer mon effet de mort", NamedTextColor.RED, List.of()));
 
         return inv;
+    }
+
+    /** Lore affichee sous "Non debloque" pour indiquer que le cosmetique est achetable avec des points. */
+    private static List<String> loreAchat() {
+        CosmeticsPlugin plugin = CosmeticsPlugin.getInstance();
+        if (!plugin.getConfig().getBoolean("shop.enabled", true)
+                || !com.tututte.cosmetics.integration.LoyaltyMobsHook.isDisponible()) {
+            return List.of();
+        }
+        int cout = Math.max(0, plugin.getConfig().getInt("shop.cost-points", 1000));
+        return List.of("§7Clique pour l'acheter : §d" + cout + " points");
     }
 
     /** Avance de slot en slot en sautant les bordures d'un inventaire 4 lignes. */

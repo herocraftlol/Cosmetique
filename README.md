@@ -3,6 +3,15 @@
 Plugin Paper 1.21 pour gerer des cosmetiques (trails de particules, effets de mort, hats)
 independamment de ton systeme de grades existant.
 
+## Fonctionnalités
+
+- Trails de particules (flame, heart, note, portal, witch, snow, cloud, soul)
+- Effets de mort (firework, explosion, totem, lightning_fx)
+- Système de hats
+- **Integration LoyaltyMobs** : acheter les cosmetiques avec les points de fidelite PvP
+- Stockage MySQL partagé avec HikariCP
+- Menu GUI interactif
+
 ## Compilation
 
 ```bash
@@ -11,6 +20,15 @@ mvn clean package
 
 Le jar final est genere dans `target/CosmeticsPlugin.jar` (HikariCP + driver MySQL sont
 embarques via maven-shade-plugin, aucune autre dependance a installer sur le serveur).
+
+### Note sur LoyaltyMobs
+
+Le plugin utilise des stubs pour LoyaltyMobs. Pour une integration complete avec le vrai
+plugin LoyaltyMobs :
+
+1. Compilez d'abord LoyaltyMobs et copiez le jar dans `libs/LoyaltyMobs.jar`
+2. Decommentez la section correspondante dans `pom.xml`
+3. Supprimez la section utilisant `libs-stub/LoyaltyMobs-stub.jar`
 
 ## Configuration
 

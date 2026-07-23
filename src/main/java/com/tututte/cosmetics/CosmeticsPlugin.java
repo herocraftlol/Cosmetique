@@ -6,7 +6,9 @@ import com.tututte.cosmetics.database.DatabaseManager;
 import com.tututte.cosmetics.gui.CosmeticsGuiListener;
 import com.tututte.cosmetics.listeners.DeathEffectListener;
 import com.tututte.cosmetics.listeners.PlayerConnectionListener;
+import com.tututte.cosmetics.model.DeathEffectType;
 import com.tututte.cosmetics.model.PlayerCosmeticData;
+import com.tututte.cosmetics.model.TrailType;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -77,7 +79,7 @@ public class CosmeticsPlugin extends JavaPlugin {
                 PlayerCosmeticData data = cache.get(player.getUniqueId());
                 if (data == null || !data.isTrailEnabled()) continue;
                 if (data.getEquippedTrail() == com.tututte.cosmetics.model.TrailType.NONE) continue;
-                if (!player.hasPermission(data.getEquippedTrail().getPermission())) continue;
+                if (!isUnlocked(player, data.getEquippedTrail())) continue;
 
                 var loc = player.getLocation().add(0, 0.1, 0);
                 player.getWorld().spawnParticle(
@@ -99,6 +101,21 @@ public class CosmeticsPlugin extends JavaPlugin {
 
     public PlayerCosmeticData getData(UUID uuid) {
         return cache.computeIfAbsent(uuid, PlayerCosmeticData::defaultData);
+    }
+
+    /**
+     * Un cosmetique est debloque soit via la permission Bukkit classique
+     * (grade / pack existant), soit parce que le joueur l'a achete avec ses
+     * points de fidelite LoyaltyMobs (voir integration.LoyaltyMobsHook).
+     */
+    public boolean isUnlocked(Player player, TrailType trail) {
+        if (player.hasPermission(trail.getPermission())) return true;
+        return getData(player.getUniqueId()).hasUnlockedTrail(trail);
+    }
+
+    public boolean isUnlocked(Player player, DeathEffectType effect) {
+        if (player.hasPermission(effect.getPermission())) return true;
+        return getData(player.getUniqueId()).hasUnlockedDeathEffect(effect);
     }
 
     public static CosmeticsPlugin getInstance() {
