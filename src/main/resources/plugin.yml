@@ -1,0 +1,52 @@
+name: CosmeticsPlugin
+version: '1.0.0'
+main: com.tututte.cosmetics.CosmeticsPlugin
+api-version: '1.21'
+author: Tututte
+description: Systeme de cosmetiques (trails, effets de mort, hats) avec stockage MySQL partage
+
+commands:
+  cosmetics:
+    description: Ouvre le menu des cosmetiques
+    aliases: [cosmetic, cos]
+  hat:
+    description: Porte l'item en main sur la tete
+  cosmeticsreload:
+    description: Recharge la config du plugin
+    permission: cosmetics.admin
+
+permissions:
+  cosmetics.admin:
+    description: Acces aux commandes admin du plugin
+    default: op
+  cosmetics.hat:
+    description: Autorise l'utilisation de /hat
+    default: true
+
+  # Trails de particules - a lier a tes packs Stripe / grades existants
+  cosmetics.trail.flame:
+    default: false
+  cosmetics.trail.heart:
+    default: false
+  cosmetics.trail.note:
+    default: false
+  cosmetics.trail.portal:
+    default: false
+  cosmetics.trail.witch:
+    default: false
+  cosmetics.trail.snow:
+    default: false
+  cosmetics.trail.cloud:
+    default: false
+  cosmetics.trail.soul:
+    default: false
+
+  # Effets de mort
+  cosmetics.death.firework:
+    default: false
+  cosmetics.death.explosion:
+    default: false
+  cosmetics.death.totem:
+    default: false
+  cosmetics.death.lightning_fx:
+    default: false

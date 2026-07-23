@@ -1,0 +1,15 @@
+# Configuration de connexion a la meme base MySQL que ton reseau
+# (grades, site web). Utilise une table dediee "player_cosmetics"
+# donc aucune collision avec tes tables existantes.
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "minecraft"
+  username: "root"
+  password: ""
+  useSSL: false
+  pool-size: 6
+
+# Intervalle en ticks entre chaque affichage de particules de trail
+# 20 ticks = 1 seconde. 4 ticks = 5 fois par seconde (fluide, peu couteux).
+trail-interval-ticks: 4
